@@ -80,7 +80,8 @@ func NewMetrics() *Metrics {
 			Namespace: ns,
 			Subsystem: ipamSubsystem,
 			Name:      "used_ips",
-			Help:      "Total used IPs on Node for IPAM allocation",
+			Help: "Total used IPs on Node for IPAM allocation. " +
+				"Approximate and may be overestimated when min-allocate is used",
 		}, []string{LabelTargetNodeName}),
 
 		NeededIPs: metric.NewGaugeVec(metric.GaugeOpts{
